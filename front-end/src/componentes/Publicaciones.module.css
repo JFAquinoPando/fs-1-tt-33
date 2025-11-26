@@ -1,0 +1,20 @@
+:root{
+    --columnas: 1;
+}
+
+.publicaciones{
+    display: grid;
+    grid-template-columns: repeat(var(--columnas),1fr);
+}
+
+@media screen and (min-width: 768.1px){
+    .publicaciones{
+        --columnas: 2;
+    }
+}
+
+@media screen and (min-width: 992.1px){
+    .publicaciones{
+        --columnas: 3;
+    }
+}
