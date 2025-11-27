@@ -1,16 +1,59 @@
-# React + Vite
+# front-end
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Este es el proyecto front-end para la aplicación.
 
-Currently, two official plugins are available:
+## Estructura de Carpetas
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- `src/`: Contiene el código fuente de la aplicación.
+  - `componentes/`: Componentes reutilizables de React.
+  - `contexto/`: Contextos de React para la gestión del estado global.
+  - `hooks/`: Hooks personalizados de React.
+  - `paginas/`: Páginas principales de la aplicación.
+- `public/`: Archivos estáticos.
+- `node_modules/`: Dependencias del proyecto.
 
-## React Compiler
+## Scripts Disponibles
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+En el directorio del proyecto, puedes ejecutar:
 
-## Expanding the ESLint configuration
+### `npm install`
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Instala todas las dependencias necesarias para el proyecto.
+
+### `npm run dev`
+
+Ejecuta la aplicación en modo de desarrollo.
+Abre [http://localhost:5173](http://localhost:5173) para verla en el navegador.
+
+La página se recargará cuando realices cambios.
+También verás cualquier error de lint en la consola.
+
+### `npm run build`
+
+Construye la aplicación para producción en la carpeta `dist`.
+Agrupa React en modo de producción y optimiza la construcción para el mejor rendimiento.
+
+La construcción se minifica y los nombres de archivo incluyen los hashes.
+¡Tu aplicación está lista para ser desplegada!
+
+### `npm run lint`
+
+Ejecuta el linter para identificar y reportar patrones en el código.
+
+### `npm run preview`
+
+Previsualiza la construcción de producción localmente.
+
+## Aprendizaje Adicional
+
+Para aprender más sobre Vite y React, puedes revisar:
+
+- [Documentación de Vite](https://vitejs.dev/guide/)
+- [Documentación de React](https://react.dev/)
+
+## Tecnologías Utilizadas
+
+- React
+- Vite
+- CSS Modules
+- ESLint
