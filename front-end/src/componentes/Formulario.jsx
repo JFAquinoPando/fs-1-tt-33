@@ -1,4 +1,6 @@
 import { useState, Fragment } from "react"
+import { useFetch } from "../hooks/useTraer"
+import Swal from 'sweetalert2'
 
 export const FormularioCarga = () => {
 
@@ -12,8 +14,31 @@ export const FormularioCarga = () => {
         {valor: imagen, cambiar: setImagen,texto: "imagen"}
     ]
 
+
+
     const handleSubmit = (evento) => {
         evento.preventDefault()
+
+        const formulario = {
+            titulo, cuerpo, imagen
+        }
+
+        console.log({formulario});
+        
+
+        useFetch("http://localhost:3003", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json; charset=UTF-8"
+            },
+            body: JSON.stringify(formulario)
+        }).then(r => {
+            Swal.fire({
+                title: 'Publicado!',
+                text: 'La publicación ha sido realizada',
+                icon: 'success'
+            })
+        })
     }
 
 

@@ -1,6 +1,7 @@
-import React from 'react';
 import { Tarjeta } from '../componentes/Tarjeta'; // Assuming Tarjeta is in the same directory
+import { useFetch } from '../hooks/useTraer';
 import estilos from "./Publicaciones.module.css";
+import { useState, useEffect } from 'react';
 
 const notas = [
     {
@@ -64,11 +65,22 @@ const notas = [
         imagen: "https://picsum.photos/seed/nota12/400/300"
     }
 ];
+const url = "http://localhost:3003/"
 
 export const Publicaciones = () => {
+    const [notasApi, setNotasApi] = useState([])
+
+    useEffect(() => {
+       useFetch(url).then(
+        res => {
+            setNotasApi(res)
+        }
+       )
+    }, [])
+
     return (
         <div className={estilos.publicaciones}>
-            {notas.map((nota, index) => (
+            {notasApi.map((nota, index) => (
                 <Tarjeta
                     key={index}
                     titulo={nota.titulo}

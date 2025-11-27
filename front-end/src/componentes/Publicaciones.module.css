@@ -5,6 +5,7 @@
 .publicaciones{
     display: grid;
     grid-template-columns: repeat(var(--columnas),1fr);
+    gap: 3em;
 }
 
 @media screen and (min-width: 768.1px){
@@ -17,4 +18,9 @@
     .publicaciones{
         --columnas: 3;
     }
+}
+
+
+.imagen{
+    width: 100%;
 }
