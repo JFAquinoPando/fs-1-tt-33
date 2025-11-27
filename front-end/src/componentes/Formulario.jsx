@@ -1,6 +1,7 @@
 import { useState, Fragment } from "react"
 import { useFetch } from "../hooks/useTraer"
 import Swal from 'sweetalert2'
+import estilos from "./Formulario.module.css"
 
 export const FormularioCarga = () => {
 
@@ -38,21 +39,26 @@ export const FormularioCarga = () => {
                 text: 'La publicación ha sido realizada',
                 icon: 'success'
             })
+            setTitulo("")
+            setCuerpo("")
+            setImagen("")
         })
     }
 
 
-    return <form onSubmit={handleSubmit} method="POST" action="">
+    return <form onSubmit={handleSubmit} method="POST" action="" className={estilos.formularioContainer}>
         
         {
             datosForm.map(e => <Fragment key={e.texto}>
-                <label htmlFor={e.texto}>{e.texto}</label>
-                <input value={e.valor} onChange={(evt) => e.cambiar(evt.target.value)} id={e.texto} type="text" name={e.texto} placeholder={`Dato para ${e.texto}`} />
-                <hr />
+                <div className={estilos.formGroup}>
+                    <label htmlFor={e.texto}>{e.texto}</label>
+                    <input value={e.valor} onChange={(evt) => e.cambiar(evt.target.value)} id={e.texto} type="text" name={e.texto} placeholder={`Dato para ${e.texto}`} />
+                </div>
+                {e.texto !== "imagen" && <hr className={estilos.divider} />}
             </Fragment>)
         }
         
         
-        <button>Publicar</button>
+        <button type="submit" className={estilos.submitButton}>Publicar</button>
     </form>
 }

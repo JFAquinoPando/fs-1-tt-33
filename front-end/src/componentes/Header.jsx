@@ -1,3 +1,4 @@
+import estilos from "./Header.module.css";
 import { NavLink } from "react-router-dom";
 
 export const Header = () => {
@@ -18,11 +19,11 @@ export const Header = () => {
     ]
 
     return <>
-        <header>
-            <nav>
+        <header className={estilos.header}>
+            <nav className={estilos.nav}>
                 {
                     opciones.map(e => {
-                        return <NavLink key={e.nombre} to={e.url}>{e.nombre}</NavLink>
+                        return <NavLink className={({isActive}) => isActive ? `${estilos.navLink} ${estilos.active}` : estilos.navLink} key={e.nombre} to={e.url}>{e.nombre}</NavLink>
                     })
                 }
             </nav>

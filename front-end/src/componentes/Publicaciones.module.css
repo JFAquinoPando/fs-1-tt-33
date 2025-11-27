@@ -5,7 +5,15 @@
 .publicaciones{
     display: grid;
     grid-template-columns: repeat(var(--columnas),1fr);
-    gap: 3em;
+    gap: 2rem; /* Adjusted gap */
+    padding: 2rem; /* Added padding */
+    background-color: #f9f9f9; /* Light background for contrast */
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); /* Subtle shadow */
+    margin: 2rem 0; /* Add some vertical margin */
+    max-width: 1280px;
+    width: 100%;
+    margin-inline: auto;
 }
 
 @media screen and (min-width: 768.1px){
@@ -23,4 +31,7 @@
 
 .imagen{
     width: 100%;
+    height: 200px; /* Fixed height for images */
+    object-fit: cover; /* Ensures images cover the area without distortion */
+    border-radius: 8px 8px 0 0; /* Rounded top corners */
 }

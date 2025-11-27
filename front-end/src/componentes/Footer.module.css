@@ -1,0 +1,10 @@
+.footer {
+    background-color: #bfbfbf; /* Example background color */
+    color: #333; /* Example text color */
+    padding: 20px;
+    text-align: center;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    border: 2px solid black;
+}

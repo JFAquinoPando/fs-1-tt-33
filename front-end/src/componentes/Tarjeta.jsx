@@ -1,15 +1,17 @@
-import estilos from "./Publicaciones.module.css";
+import estilos from "./Tarjeta.module.css";
 
 export const Tarjeta = ({titulo, cuerpo, imagen}) => {
-    return <>
-        <article>
-            <h3>{titulo}</h3>
-            <div>
-                <img className={estilos.imagen} src={imagen} alt={titulo} />
+    return (
+        <article className={estilos.tarjeta}>
+            <div className={estilos.tarjetaImagenContainer}>
+                <img className={estilos.tarjetaImagen} src={imagen} alt={titulo} />
             </div>
-            <p>
-                {cuerpo}
-            </p>
+            <div className={estilos.tarjetaContent}>
+                <h3 className={estilos.tarjetaTitulo}>{titulo}</h3>
+                <p className={estilos.tarjetaCuerpo}>
+                    {cuerpo}
+                </p>
+            </div>
         </article>
-    </>
+    );
 }
