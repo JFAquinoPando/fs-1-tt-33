@@ -95,7 +95,7 @@ const servidor = createServer((peticion, respuesta) =>{
 
         
         peticion.on('end', function () {
-            const {title: titulo, body: cuerpo, imagen} = JSON.parse(body)
+            const {titulo, cuerpo, imagen} = JSON.parse(body)
             const guardar = {
                 titulo: titulo,
                 cuerpo: cuerpo,
